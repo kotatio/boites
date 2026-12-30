@@ -749,12 +749,12 @@ function demoActivity() {
   const plan = [
     [8.8, 25, 'Gmail - Boîte de réception', 'https://mail.google.com/mail/u/0/'],
     [9.3, 70, 'Questions onboarding pertinentes', 'https://notion.so/onboarding'],
-    [10.5, 40, 'Demo Day · The Super Assistant', 'https://notion.so/demo-day'],
-    [11.2, 35, 'Ta base d’hôtels, Madame Hôtels', 'https://notion.so/base-hotels'],
+    [10.5, 40, 'Demo Day · pitch', 'https://notion.so/demo-day'],
+    [11.2, 35, 'Benchmark hôtels - Sheets', 'https://docs.google.com/spreadsheets/d/bench'],
     [11.8, 20, 'Gartner prévoit que plus de 40 % des projets…', 'https://www.gartner.com/en/newsroom'],
-    [14.1, 55, 'Les audits d’INSA France & Monaco', 'https://notion.so/audits-insa'],
+    [14.1, 55, 'Notes d’audit client', 'https://notion.so/audit-notes'],
     [15.1, 30, 'Compte rendu stratégique', 'https://docs.google.com/document/d/cr'],
-    [15.7, 45, 'Vidéo avec Higgsfield', 'https://higgsfield.ai/create'],
+    [15.7, 45, 'Montage vidéo', 'https://example.com/video'],
     [16.6, 25, 'LinkedIn', 'https://www.linkedin.com/feed/'],
   ];
   const out = [];

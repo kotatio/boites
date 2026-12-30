@@ -1,35 +1,67 @@
 # Boîtes
 
-Extension Chrome qui range tes onglets dans des boîtes, garde tes lectures pour plus tard et tient ton journal. Elle se branche, si tu le veux, sur Claude et sur GitHub.
+**A Chrome extension that turns your open tabs into tidy boxes, keeps a read-later list, and writes your work journal for you.**
 
-*A Chrome extension that sorts your tabs into boxes, keeps a read-later list and a journal. Optional Claude and GitHub integrations. Interface in French.*
+Too many tabs, too many projects. Boîtes ("boxes" in French) gives each project a box, parks the tabs you forgot about, and tells you at the end of the day where your time actually went. Claude and GitHub are optional: everything works locally without them.
 
-## Ce qu'elle fait
+![Your tabs sorted into boxes](docs/boxes.png)
 
-- **Des boîtes pour tes onglets.** Tu ranges les onglets ouverts dans des boîtes (et des sous-boîtes), puis tu les fermes sans rien perdre.
-- **Lire plus tard.** La page en cours part dans ta liste de lecture, avec une vue de lecture épurée.
-- **Rangement par Claude, si tu veux.** Claude répartit tes onglets ouverts dans tes boîtes.
-- **Un journal de travail.** Claude l'écrit à partir de ton historique de navigation : les pages vues, le temps passé, la boîte de chaque projet.
-- **Sauvegarde sur GitHub, si tu veux.** Tes boîtes, favoris et notes sont copiés dans un dépôt à toi : tu réinstalles l'extension ailleurs et tout revient.
+> The interface is in French. Screenshots show the built-in demo data.
 
-Raccourcis : `Alt+Shift+B` ouvre tes boîtes, `Alt+Shift+L` met la page actuelle de côté.
+## Features
 
-## Installer
+- **Boxes and sub-boxes.** Drag open tabs into a box per project, nest boxes, close the tabs without losing anything. Each stored tab shows whether it is still open.
+- **Sort with Claude.** One click and Claude files your open tabs into the right boxes.
+- **Automatic parking.** Tabs you have not touched for 3 days are parked in their own box. After 7 days, Boîtes suggests what to keep, archive or delete.
+- **Read later.** Save the current page or any link (right click or `Alt+Shift+L`), then read it in a clean reader view.
+- **Favorites**, search across all boxes, and a share menu (WhatsApp, email, Slack, Discord, GitHub, copy).
+- **Work journal.** Boîtes measures the time you actively spend on each page and groups it by project. Write the day's summary yourself, or let Claude draft it.
+- **GitHub backup.** Your boxes, favorites and notes are saved to a repository you own. Reinstall the extension anywhere, point it to the same repository, and everything comes back.
+- Light, dark and system themes. Export and import as JSON.
 
-1. Télécharge ce dépôt (bouton *Code*, puis *Download ZIP*) et décompresse-le.
-2. Ouvre `chrome://extensions` et active le **mode développeur**.
-3. Clique sur **Charger l'extension non empaquetée** et choisis le dossier.
+![Time per project, day by day](docs/journal.png)
 
-Fonctionne aussi dans les navigateurs basés sur Chromium (Dia, Arc, Brave, Edge).
+## Install
 
-## Tes données
+Boîtes is not on the Chrome Web Store. Install it in developer mode:
 
-Tout reste dans ton navigateur (`chrome.storage.local`). Rien n'est envoyé ailleurs, sauf si tu branches toi-même :
-- **Claude** : ta clé API Anthropic. Les titres et adresses de tes onglets, et pour le journal ton historique, sont alors envoyés à `api.anthropic.com` ;
-- **GitHub** : un jeton *fine-grained* limité à ton dépôt de sauvegarde, utilisé seulement pour appeler `api.github.com`.
+1. Download this repository (*Code* → *Download ZIP*) and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the unzipped folder.
 
-Les clés sont stockées localement dans l'extension. Aucun serveur intermédiaire.
+Press `Alt+Shift+B` to open your boxes. Works in Chromium-based browsers: Chrome, Dia, Arc, Brave, Edge.
 
-## Licence
+## Optional integrations
 
-MIT. Fait par [Johan Bocquet](https://johanbocquet.com), avec Claude.
+Open the settings (gear icon, bottom left).
+
+| Integration | What you need | What it enables |
+|---|---|---|
+| Claude | An Anthropic API key from [console.anthropic.com](https://console.anthropic.com) | Sorting tabs into boxes, drafting the journal |
+| GitHub | A fine-grained token with *Contents: read and write* on your backup repository | Continuous backup and sync, sending items to other repositories |
+
+![Settings](docs/settings.png)
+
+## Privacy
+
+- Everything is stored in your browser (`chrome.storage.local`). There is no server.
+- Activity tracking for the journal stays on your machine, and you can turn it off or clear it at any time.
+- Data leaves your browser only through the integrations you turn on:
+  - **Claude**: tab titles and URLs (and, for the journal, the pages you visited with the time spent) are sent to `api.anthropic.com` when you ask for sorting or a summary.
+  - **GitHub**: your boxes, favorites and notes are written to the repository you chose, through `api.github.com`.
+- Your API key and token stay in the extension's local storage.
+
+## Permissions
+
+| Permission | Why |
+|---|---|
+| `tabs`, `favicon` | List your open tabs and show their icons |
+| `storage`, `unlimitedStorage` | Keep your boxes and journal locally |
+| `idle`, `alarms` | Count only active time, run the daily parking and cleanup |
+| `contextMenus`, `notifications`, `activeTab` | Right-click actions, cleanup reminders |
+| `api.anthropic.com`, `api.github.com` | The optional Claude and GitHub integrations |
+| `<all_urls>` (optional, asked when needed) | Reader view on any page |
+
+## License
+
+[MIT](LICENSE). Built by [Johan Bocquet](https://johanbocquet.com) with Claude.

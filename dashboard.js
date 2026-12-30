@@ -713,13 +713,13 @@ async function init() {
 const DEMO_TABS = [
   { id: 1, windowId: 1, index: 0, active: true, title: 'Analyse demandée - Claude', url: 'https://claude.ai/chat/1' },
   { id: 2, windowId: 1, index: 1, title: 'Gmail - Boîte de réception', url: 'https://mail.google.com/mail/u/0/' },
-  { id: 3, windowId: 1, index: 2, title: 'The Super Assistant - Accueil', url: 'https://thesuperassistant.app/' },
+  { id: 3, windowId: 1, index: 2, title: 'Product roadmap - Notion', url: 'https://notion.so/roadmap' },
   { id: 4, windowId: 1, index: 3, title: 'Paul Graham evaluates YC startups', url: 'https://www.youtube.com/watch?v=abc' },
-  { id: 5, windowId: 1, index: 4, title: 'Ta base d’hôtels, Madame Hôtels', url: 'https://notion.so/base-hotels' },
-  { id: 6, windowId: 1, index: 5, title: 'Les audits d’INSA France & Monaco', url: 'https://notion.so/audits-insa' },
+  { id: 5, windowId: 1, index: 4, title: 'Benchmark hôtels - Sheets', url: 'https://docs.google.com/spreadsheets/d/bench' },
+  { id: 6, windowId: 1, index: 5, title: 'Notes d’audit client', url: 'https://notion.so/audit-notes' },
   { id: 7, windowId: 1, index: 6, title: 'Gartner prévoit que plus de 40 % des projets…', url: 'https://www.gartner.com/en/newsroom' },
   { id: 8, windowId: 1, index: 7, title: 'LinkedIn', url: 'https://www.linkedin.com/feed/' },
-  { id: 9, windowId: 1, index: 8, title: 'Vidéo avec Higgsfield', url: 'https://higgsfield.ai/create' },
+  { id: 9, windowId: 1, index: 8, title: 'Montage vidéo', url: 'https://example.com/video' },
 ];
 function DEMO_STATE() {
   const it = (title, url) => ({ id: uid(), title, url, favIconUrl: '' });
@@ -727,12 +727,12 @@ function DEMO_STATE() {
     settings: { closeOnStore: false, trackActivity: true },
     notes: [],
     boxes: [
-      { id: uid(), name: 'The Super Assistant', color: 'sage', collapsed: false, items: [it('The Super Assistant - Accueil', 'https://thesuperassistant.app/')], children: [
-        { id: uid(), name: 'Demo Day', color: 'amber', collapsed: false, items: [it('Questions onboarding pertinentes', 'https://notion.so/onboarding'), it('Demo Day · The Super Assistant', 'https://notion.so/demo-day')], children: [] },
-        { id: uid(), name: 'Admin holding', color: 'slate', collapsed: false, items: [it('Compte rendu stratégique', 'https://docs.google.com/document/d/cr')], children: [] },
+      { id: uid(), name: 'Ma startup', color: 'sage', collapsed: false, items: [it('Product roadmap - Notion', 'https://notion.so/roadmap')], children: [
+        { id: uid(), name: 'Demo Day', color: 'amber', collapsed: false, items: [it('Questions onboarding pertinentes', 'https://notion.so/onboarding'), it('Demo Day · pitch', 'https://notion.so/demo-day')], children: [] },
+        { id: uid(), name: 'Admin', color: 'slate', collapsed: false, items: [it('Compte rendu stratégique', 'https://docs.google.com/document/d/cr')], children: [] },
       ] },
-      { id: uid(), name: 'Humee', color: 'violet', collapsed: false, items: [], children: [
-        { id: uid(), name: 'Hôtels', color: 'rose', collapsed: false, items: [it('Ta base d’hôtels, Madame Hôtels', 'https://notion.so/base-hotels'), it('Les audits d’INSA France & Monaco', 'https://notion.so/audits-insa')], children: [] },
+      { id: uid(), name: 'Clients', color: 'violet', collapsed: false, items: [], children: [
+        { id: uid(), name: 'Hospitality', color: 'rose', collapsed: false, items: [it('Benchmark hôtels - Sheets', 'https://docs.google.com/spreadsheets/d/bench'), it('Notes d’audit client', 'https://notion.so/audit-notes')], children: [] },
       ] },
       { id: uid(), name: 'LinkedIn & IA', color: 'sky', collapsed: false, items: [it('Gartner prévoit que plus de 40 % des projets…', 'https://www.gartner.com/en/newsroom'), it('LinkedIn', 'https://www.linkedin.com/feed/')], children: [] },
       { id: uid(), name: 'Vidéo', color: 'teal', collapsed: false, items: [], children: [] },
@@ -743,7 +743,7 @@ function DEMO_STATE() {
       ] },
       { id: 'parked', name: 'Rangés automatiquement', color: 'amber', system: true, collapsed: true, children: [], items: [
         { ...it('Recherche Google : tarif chambre Nice', 'https://www.google.com/search?q=tarif'), parkedAt: Date.now() - 9 * 86400000, lastAccessed: Date.now() - 12 * 86400000 },
-        { ...it('Docs Hermes : adapters', 'https://hermes.example.com/docs/adapters'), parkedAt: Date.now() - 8 * 86400000, lastAccessed: Date.now() - 11 * 86400000 },
+        { ...it('Docs : adapters', 'https://docs.example.com/adapters'), parkedAt: Date.now() - 8 * 86400000, lastAccessed: Date.now() - 11 * 86400000 },
         { ...it('Connexion - Qonto', 'https://app.qonto.com/login'), parkedAt: Date.now() - 10 * 86400000, lastAccessed: Date.now() - 13 * 86400000 },
       ] },
     ],
