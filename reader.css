@@ -1,0 +1,56 @@
+/* Mode lecture */
+body.reader-page { display: block; overflow: auto; background: var(--panel); }
+.rbar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px;
+  background: color-mix(in srgb, var(--panel) 86%, transparent);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid var(--border);
+}
+.rbar a.ghost { text-decoration: none; }
+.rtools { display: flex; align-items: center; gap: 6px; margin: 0 auto; }
+.rtools .seg button { height: 24px; padding: 0 9px; }
+.ractions { display: flex; align-items: center; gap: 2px; }
+.ractions .primary { margin-left: 6px; }
+.ractions [hidden] { display: none; }
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; }
+.progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .1s linear; }
+
+.rmain { --size: 19px; max-width: 700px; margin: 0 auto; padding: 48px 24px 120px; }
+.rstate { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--muted); margin-top: 18vh; text-align: center; flex-direction: column; }
+.rstate p { max-width: 420px; margin: 0; line-height: 1.5; }
+.rstate .primary { margin: 8px 0 0; }
+
+.rsite { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); font-weight: 550; }
+.rsite img { width: 16px; height: 16px; border-radius: 4px; }
+.rtitle { font: 700 calc(var(--size) * 1.85)/1.15 -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; letter-spacing: -0.025em; margin: 14px 0 12px; text-wrap: balance; }
+.rmeta { font-size: 13px; color: var(--faint); margin-bottom: 28px; }
+.rhero { width: 100%; border-radius: 12px; margin: 0 0 28px; display: block; background: var(--group); }
+
+.rbody { font-size: var(--size); line-height: 1.68; color: var(--text); }
+.rbody.serif { font-family: "New York", "Iowan Old Style", Charter, Georgia, serif; }
+.rbody.sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; line-height: 1.6; }
+.rbody p { margin: 0 0 1.05em; }
+.rbody h2, .rbody h3, .rbody h4 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; letter-spacing: -0.015em; line-height: 1.25; margin: 1.6em 0 .55em; }
+.rbody h2 { font-size: 1.3em; }
+.rbody h3 { font-size: 1.12em; }
+.rbody h4 { font-size: 1em; }
+.rbody a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.rbody img { max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 1.4em auto; }
+.rbody figure { margin: 1.4em 0; }
+.rbody figcaption { font-size: .78em; color: var(--muted); text-align: center; margin-top: -.6em; }
+.rbody blockquote { margin: 1.2em 0; padding: .1em 0 .1em 1.1em; border-left: 3px solid var(--border-strong); color: var(--muted); font-style: italic; }
+.rbody pre { font: .78em/1.55 ui-monospace, "SF Mono", monospace; background: var(--group); padding: 14px 16px; border-radius: 10px; overflow-x: auto; }
+.rbody code { font: .85em ui-monospace, "SF Mono", monospace; background: var(--group); padding: 1px 5px; border-radius: 4px; }
+.rbody pre code { background: none; padding: 0; }
+.rbody ul, .rbody ol { padding-left: 1.3em; margin: 0 0 1.05em; }
+.rbody li { margin: .3em 0; }
+.rbody hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
+.rend { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 13px; }
+.rend .primary { margin: 0 0 0 auto; }
+
+@media (max-width: 760px) {
+  .rtools { display: none; }
+  .rmain { padding-top: 28px; }
+}

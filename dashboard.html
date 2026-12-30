@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boîtes</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="icons/48.png" alt="" width="20" height="20">
+      <h1>Boîtes</h1>
+    </div>
+    <div class="seg views" role="tablist" aria-label="Vue">
+      <button id="view-boxes" role="tab" aria-selected="true">Boîtes</button>
+      <button id="view-saved" role="tab" aria-selected="false">Favoris</button>
+      <button id="view-journal" role="tab" aria-selected="false">Journal</button>
+    </div>
+
+    <button id="cleanup-entry" class="side-item" hidden title="Onglets rangés automatiquement depuis longtemps : garder, archiver ou jeter">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 6.5h11M8 6.5V5h4v1.5M6 6.5l.7 9h6.6l.7-9"/></svg>
+      <span>Nettoyage proposé</span><span class="badge" id="cleanup-count"></span>
+    </button>
+
+    <button id="auto" class="side-item auto-btn" title="Je propose une boîte pour chaque onglet pas encore rangé, tu valides">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v2.5M10 14v2.5M3.5 10H6M14 10h2.5M5.4 5.4l1.8 1.8M12.8 12.8l1.8 1.8M5.4 14.6l1.8-1.8M12.8 7.2l1.8-1.8"/></svg>
+      <span>Ranger automatiquement</span>
+    </button>
+    <label class="side-item switch" title="Quand tu ranges un onglet dans une boîte, il se ferme dans la barre latérale">
+      <input id="close-on-store" type="checkbox">
+      <span class="track"><span class="thumb"></span></span>
+      <span>Fermer une fois rangé</span>
+    </label>
+
+    <div class="section-label">
+      <span>Onglets ouverts</span>
+      <span id="tab-count" class="count"></span>
+    </div>
+    <p class="hint">Glisse un onglet dans une boîte.</p>
+    <div id="tabs" class="tabs-list"></div>
+
+    <div class="side-foot">
+      <span class="sync" id="sync-status"></span>
+      <div class="theme" role="radiogroup" aria-label="Apparence">
+        <button data-theme-set="auto" title="Comme le Mac" aria-label="Apparence automatique"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6"/><path d="M10 4a6 6 0 0 1 0 12z" fill="currentColor" stroke="none"/></svg></button>
+        <button data-theme-set="light" title="Clair" aria-label="Apparence claire"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.2"/><path d="M10 3v1.6M10 15.4V17M3 10h1.6M15.4 10H17M5 5l1.1 1.1M13.9 13.9 15 15M5 15l1.1-1.1M13.9 6.1 15 5"/></svg></button>
+        <button data-theme-set="dark" title="Sombre" aria-label="Apparence sombre"><svg viewBox="0 0 20 20"><path d="M15.5 12.3A6 6 0 0 1 7.7 4.5a6 6 0 1 0 7.8 7.8z"/></svg></button>
+      </div>
+      <button id="open-settings" class="icon-btn" title="Réglages : Claude, GitHub, journal">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.6 3.2h2.8l.4 1.9 1.3.7 1.8-.7 1.4 2.4-1.5 1.3v1.4l1.5 1.3-1.4 2.4-1.8-.7-1.3.7-.4 1.9H8.6l-.4-1.9-1.3-.7-1.8.7-1.4-2.4 1.5-1.3V8.8L3.7 7.5l1.4-2.4 1.8.7 1.3-.7z"/><circle cx="10" cy="10" r="2.2"/></svg>
+        <span class="ai-dot" id="ai-dot" hidden></span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="top">
+      <label class="search">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.3 3.3"/></svg>
+        <input id="search" type="search" placeholder="Chercher un onglet, une boîte…" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="top-actions">
+        <button id="export" class="ghost" title="Sauvegarder mes boîtes dans un fichier">Exporter</button>
+        <button id="import" class="ghost" title="Restaurer depuis un fichier">Importer</button>
+        <input id="import-file" type="file" accept="application/json" hidden>
+        <button id="new-box" class="primary">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg>
+          Nouvelle boîte
+        </button>
+      </div>
+    </header>
+    <main id="board" class="board"></main>
+  </div>
+
+  <dialog id="settings" class="sheet">
+    <form method="dialog" class="sheet-inner" id="settings-form">
+      <header class="sheet-head">
+        <h2>Réglages</h2>
+        <button class="icon-btn" value="cancel" title="Fermer"><svg viewBox="0 0 20 20"><path d="m5.5 5.5 9 9M14.5 5.5l-9 9"/></svg></button>
+      </header>
+
+      <section class="field-group">
+        <h3>Claude <span id="ai-status" class="chip"></span></h3>
+        <p class="help">Ton abonnement Claude.ai ne peut pas être branché sur une extension : il faut une clé API, créée sur console.anthropic.com. Elle reste sur ton Mac. Seuls les titres et adresses des onglets partent vers Anthropic quand tu demandes un rangement ou une synthèse.</p>
+        <label class="field"><span>Clé API</span><input id="ai-key" type="password" placeholder="sk-ant-…" autocomplete="off" spellcheck="false"></label>
+        <label class="field"><span>Modèle</span>
+          <select id="ai-model">
+            <option value="claude-opus-5-5">Claude Opus 5.5 (le plus fin)</option>
+            <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (équilibré)</option>
+            <option value="claude-haiku-5-5">Claude Haiku 5.5 (le plus économique)</option>
+          </select>
+        </label>
+        <div class="row-actions"><button type="button" id="ai-test" class="ghost bordered">Tester la connexion</button></div>
+      </section>
+
+      <section class="field-group">
+        <h3>GitHub <span id="gh-status" class="chip"></span></h3>
+        <p class="help">Le dépôt Boîtes sauvegarde en continu tes boîtes, favoris et notes (fichier <code>data/boites.json</code>). Sur un autre navigateur, tu réinstalles l'extension, tu remets ce dépôt et ce jeton, et tout revient. Il faut un jeton « fine-grained » avec le droit Contents en lecture et écriture sur ce dépôt et sur tes destinations d'envoi.</p>
+        <label class="field"><span>Dépôt Boîtes</span><input id="gh-repo" placeholder="ton-compte/boites-data" autocomplete="off" spellcheck="false"></label>
+        <label class="field"><span>Dossier journal</span><input id="gh-folder" placeholder="journal" autocomplete="off" spellcheck="false"></label>
+        <label class="field"><span>Branche</span><input id="gh-branch" placeholder="main" autocomplete="off" spellcheck="false"></label>
+        <label class="field"><span>Jeton</span><input id="gh-token" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false"></label>
+        <label class="field field-top"><span>Destinations d'envoi</span><textarea id="gh-targets" rows="3" spellcheck="false" placeholder="Mes notes | ton-compte/notes | inbox | main"></textarea></label>
+        <p class="help">Une destination par ligne : libellé | dépôt | dossier | branche. Elles apparaissent dans le menu Partager.</p>
+        <div class="row-actions"><button type="button" id="gh-test" class="ghost bordered">Tester l'accès</button><button type="button" id="gh-sync" class="ghost bordered">Synchroniser maintenant</button></div>
+      </section>
+
+      <section class="field-group">
+        <h3>Rangement automatique</h3>
+        <label class="switch"><input id="autopark" type="checkbox"><span class="track"><span class="thumb"></span></span><span>Ranger les onglets non consultés depuis <input id="park-days" class="inline-num" type="number" min="1" max="60"> jours</span></label>
+        <p class="help">Ils sont fermés et mis dans la boîte « Rangés automatiquement ». Les onglets épinglés, actifs ou qui jouent du son ne sont jamais touchés.</p>
+        <label class="field"><span>Nettoyage après</span><span><input id="cleanup-days" class="inline-num" type="number" min="1" max="90"> jours dans cette boîte</span></label>
+      </section>
+
+      <section class="field-group">
+        <h3>Journal d'activité</h3>
+        <label class="switch"><input id="track" type="checkbox"><span class="track"><span class="thumb"></span></span><span>Noter les pages sur lesquelles je travaille</span></label>
+        <p class="help">Seule la page au premier plan est notée, et rien n'est compté quand tu ne touches à rien pendant 2 minutes. L'historique est gardé 90 jours sur ton Mac.</p>
+        <div class="row-actions"><button type="button" id="clear-activity" class="ghost bordered danger-text">Effacer l'historique</button></div>
+      </section>
+
+      <footer class="sheet-foot">
+        <button value="cancel" class="ghost">Annuler</button>
+        <button value="save" class="primary" id="settings-save">Enregistrer</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="shared.js"></script>
+  <script src="extract.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="journal.js"></script>
+  <script src="saved.js"></script>
+</body>
+</html>

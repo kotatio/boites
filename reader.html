@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecture</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="theme.js"></script>
+</head>
+<body class="reader-page">
+  <header class="rbar">
+    <a class="ghost" href="dashboard.html" id="back">
+      <svg viewBox="0 0 20 20"><path d="M12 5 7 10l5 5"/></svg>Boîtes
+    </a>
+    <div class="rtools">
+      <div class="seg" aria-label="Taille du texte">
+        <button id="smaller" title="Texte plus petit">A−</button>
+        <button id="bigger" title="Texte plus grand">A+</button>
+      </div>
+      <div class="seg" aria-label="Police">
+        <button id="f-serif" title="Police à empattements">Serif</button>
+        <button id="f-sans" title="Police sans empattements">Sans</button>
+      </div>
+      <div class="theme" role="radiogroup" aria-label="Apparence">
+        <button data-theme-set="auto" title="Comme le Mac"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6"/><path d="M10 4a6 6 0 0 1 0 12z" fill="currentColor" stroke="none"/></svg></button>
+        <button data-theme-set="light" title="Clair"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.2"/><path d="M10 3v1.6M10 15.4V17M3 10h1.6M15.4 10H17M5 5l1.1 1.1M13.9 13.9 15 15M5 15l1.1-1.1M13.9 6.1 15 5"/></svg></button>
+        <button data-theme-set="dark" title="Sombre"><svg viewBox="0 0 20 20"><path d="M15.5 12.3A6 6 0 0 1 7.7 4.5a6 6 0 1 0 7.8 7.8z"/></svg></button>
+      </div>
+    </div>
+    <div class="ractions">
+      <button class="ghost" id="later" hidden>Lire plus tard</button>
+      <button class="ghost" id="mark">Marquer comme lu</button>
+      <a class="ghost" id="original" target="_blank" rel="noopener">Original</a>
+      <button class="primary" id="share">
+        <svg viewBox="0 0 20 20"><path d="M10 12.5V3.5M6.5 7 10 3.5 13.5 7M4.5 11v4a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-4"/></svg>Partager
+      </button>
+    </div>
+    <div class="progress"><span id="progress"></span></div>
+  </header>
+
+  <main class="rmain" id="main">
+    <div class="rstate"><span class="spinner"></span> Préparation de l'article…</div>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="extract.js"></script>
+  <script src="reader.js"></script>
+</body>
+</html>
